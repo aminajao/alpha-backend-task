@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ briefing.title }}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f4f0;
+      color: #1a1a1a;
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+
+    .report {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d0cfc8;
+      border-radius: 4px;
+    }
+
+    .report-header {
+      background: #1a2c40;
+      color: #ffffff;
+      padding: 2rem 2.5rem 1.5rem;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .report-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .company-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .company-meta .meta-item {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .company-meta .meta-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.65;
+      margin-bottom: 2px;
+    }
+
+    .company-meta .meta-value {
+      font-weight: 600;
+    }
+
+    .ticker-badge {
+      display: inline-block;
+      background: #e8a020;
+      color: #1a1a1a;
+      font-family: "Courier New", monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .report-body {
+      padding: 2rem 2.5rem;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #5a6a7a;
+      border-bottom: 1px solid #e0ddd5;
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section p {
+      font-size: 0.95rem;
+      color: #2c2c2c;
+    }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section ul li {
+      font-size: 0.95rem;
+      color: #2c2c2c;
+      padding: 0.35rem 0 0.35rem 1.2rem;
+      position: relative;
+    }
+
+    .section ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #7a8a9a;
+    }
+
+    .section.risks ul li::before {
+      color: #c0392b;
+    }
+
+    .recommendation-box {
+      background: #f0f4f8;
+      border-left: 4px solid #2980b9;
+      padding: 1rem 1.2rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.95rem;
+      color: #1a2c40;
+    }
+
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .metrics-table th {
+      text-align: left;
+      background: #f0f0ea;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5a6a7a;
+      border-bottom: 2px solid #d0cfc8;
+    }
+
+    .metrics-table td {
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid #e8e7e0;
+      color: #2c2c2c;
+    }
+
+    .metrics-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .metrics-table td:last-child {
+      font-weight: 600;
+      font-family: "Courier New", monospace;
+    }
+
+    .report-footer {
+      background: #f7f6f2;
+      border-top: 1px solid #d0cfc8;
+      padding: 0.9rem 2.5rem;
+      font-size: 0.75rem;
+      color: #8a8a80;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 0 0 4px 4px;
+    }
+  </style>
+</head>
+<body>
+  <article class="report">
+
+    <header class="report-header">
+      <h1>{{ briefing.title }}</h1>
+      <div class="company-meta">
+        <div class="meta-item">
+          <span class="meta-label">Ticker</span>
+          <span class="ticker-badge">{{ briefing.ticker }}</span>
+        </div>
+        {% if briefing.sector %}
+        <div class="meta-item">
+          <span class="meta-label">Sector</span>
+          <span class="meta-value">{{ briefing.sector }}</span>
+        </div>
+        {% endif %}
+        <div class="meta-item">
+          <span class="meta-label">Analyst</span>
+          <span class="meta-value">{{ briefing.analyst_name }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Report Date</span>
+          <span class="meta-value">{{ briefing.created_at }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="report-body">
+
+      <section class="section">
+        <h2 class="section-title">Executive Summary</h2>
+        <p>{{ briefing.summary }}</p>
+      </section>
+
+      {% if briefing.key_points %}
+      <section class="section">
+        <h2 class="section-title">Key Points</h2>
+        <ul>
+          {% for point in briefing.key_points %}
+          <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if briefing.risks %}
+      <section class="section risks">
+        <h2 class="section-title">Risks</h2>
+        <ul>
+          {% for risk in briefing.risks %}
+          <li>{{ risk }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="section">
+        <h2 class="section-title">Recommendation</h2>
+        <div class="recommendation-box">{{ briefing.recommendation }}</div>
+      </section>
+
+      {% if briefing.metrics %}
+      <section class="section">
+        <h2 class="section-title">Key Metrics</h2>
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for metric in briefing.metrics %}
+            <tr>
+              <td>{{ metric.name }}</td>
+              <td>{{ metric.value }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% endif %}
+
+    </div>
+
+    <footer class="report-footer">
+      <span>InsightOps — Confidential Internal Report</span>
+      <span>Generated {{ briefing.generated_at }}</span>
+    </footer>
+
+  </article>
+</body>
+</html>
